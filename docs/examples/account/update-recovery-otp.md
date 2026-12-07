@@ -10,7 +10,7 @@ client.set_project('<YOUR_PROJECT_ID>') # Your project ID
 account = Account(client)
 
 result: Token = account.update_recovery_otp(
-    user_id = '<USER_ID>',
+    token_id = '<TOKEN_ID>',
     secret = '<SECRET>',
     password = 'password'
 )

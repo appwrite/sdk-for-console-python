@@ -10,7 +10,7 @@ client.set_project('<YOUR_PROJECT_ID>') # Your project ID
 account = Account(client)
 
 result: Session = account.create_session(
-    user_id = '<USER_ID>',
+    token_id = '<TOKEN_ID>',
     secret = '<SECRET>'
 )
 
