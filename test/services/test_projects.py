@@ -43,6 +43,39 @@ class ProjectsServiceTest(unittest.TestCase):
         self.assertEqual(response.to_dict(), data)
 
     @requests_mock.Mocker()
+    def test_create_ldap_addon(self, m):
+        data = {
+            "$id": "5e5ea5c16897e",
+            "$createdAt": "2020-10-15T06:38:00.000+00:00",
+            "$updatedAt": "2020-10-15T06:38:00.000+00:00",
+            "$permissions": [],
+            "key": "baa",
+            "resourceType": "organization",
+            "resourceId": "5e5ea5c16897e",
+            "status": "active",
+            "currentValue": 1.0,
+        }
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'POST',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.projects.create_ldap_addon(
+            '<PROJECT_ID>',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/projects/<PROJECT_ID>/addons/ldap',
+        )
+        sent = json.loads(request.body or '{}')
+        self.assertEqual(sent, {})
+        self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
     def test_create_premium_geo_db_addon(self, m):
         data = {
             "$id": "5e5ea5c16897e",
@@ -70,6 +103,39 @@ class ProjectsServiceTest(unittest.TestCase):
         self.assertEqual(
             unquote(url.path),
             '/v1/projects/<PROJECT_ID>/addons/premium-geo-db',
+        )
+        sent = json.loads(request.body or '{}')
+        self.assertEqual(sent, {})
+        self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
+    def test_create_sso_addon(self, m):
+        data = {
+            "$id": "5e5ea5c16897e",
+            "$createdAt": "2020-10-15T06:38:00.000+00:00",
+            "$updatedAt": "2020-10-15T06:38:00.000+00:00",
+            "$permissions": [],
+            "key": "baa",
+            "resourceType": "organization",
+            "resourceId": "5e5ea5c16897e",
+            "status": "active",
+            "currentValue": 1.0,
+        }
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'POST',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.projects.create_sso_addon(
+            '<PROJECT_ID>',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/projects/<PROJECT_ID>/addons/sso',
         )
         sent = json.loads(request.body or '{}')
         self.assertEqual(sent, {})
@@ -199,29 +265,6 @@ class ProjectsServiceTest(unittest.TestCase):
         sent = parse_qs(url.query, keep_blank_values=True)
         self.assertEqual(sent, {})
         self.assertEqual(response.to_dict(), data)
-
-    @requests_mock.Mocker()
-    def test_update_console_access(self, m):
-        data = ''
-        headers = {'Content-Type': 'application/json'}
-        m.request(
-            'PATCH',
-            requests_mock.ANY,
-            text=json.dumps(data),
-            headers=headers,
-        )
-        response = self.projects.update_console_access(
-            '<PROJECT_ID>',
-        )
-        request = m.last_request
-        url = urlsplit(request.url)
-        self.assertEqual(
-            unquote(url.path),
-            '/v1/projects/<PROJECT_ID>/console-access',
-        )
-        sent = json.loads(request.body or '{}')
-        self.assertEqual(sent, {})
-        self.assertEqual(response, data)
 
     @requests_mock.Mocker()
     def test_list_schedules(self, m):
@@ -403,35 +446,6 @@ class ProjectsServiceTest(unittest.TestCase):
             },
         )
         self.assertEqual(response.to_dict(), data)
-
-    @requests_mock.Mocker()
-    def test_update_status(self, m):
-        data = ''
-        headers = {'Content-Type': 'application/json'}
-        m.request(
-            'PATCH',
-            requests_mock.ANY,
-            text=json.dumps(data),
-            headers=headers,
-        )
-        response = self.projects.update_status(
-            '<PROJECT_ID>',
-            'active',
-        )
-        request = m.last_request
-        url = urlsplit(request.url)
-        self.assertEqual(
-            unquote(url.path),
-            '/v1/projects/<PROJECT_ID>/status',
-        )
-        sent = json.loads(request.body or '{}')
-        self.assertEqual(
-            sent,
-            {
-                'status': 'active',
-            },
-        )
-        self.assertEqual(response, data)
 
     @requests_mock.Mocker()
     def test_update_team(self, m):

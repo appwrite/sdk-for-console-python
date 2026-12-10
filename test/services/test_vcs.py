@@ -289,6 +289,7 @@ class VcsServiceTest(unittest.TestCase):
             queries=[],
             search='<SEARCH>',
             total=False,
+            shared=False,
         )
         request = m.last_request
         url = urlsplit(request.url)
@@ -302,6 +303,45 @@ class VcsServiceTest(unittest.TestCase):
             {
                 'search': ['<SEARCH>'],
                 'total': ['false'],
+                'shared': ['false'],
+            },
+        )
+        self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
+    def test_create_installation(self, m):
+        data = {
+            "$id": "5e5ea5c16897e",
+            "$createdAt": "2020-10-15T06:38:00.000+00:00",
+            "$updatedAt": "2020-10-15T06:38:00.000+00:00",
+            "provider": "github",
+            "organization": "appwrite",
+            "providerInstallationId": "5322",
+            "organizationUrl": "https://github.com/appwrite",
+            "personal": True,
+            "reviewNewRepositories": True,
+        }
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'POST',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.vcs.create_installation(
+            '<INSTALLATION_ID>',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/vcs/installations',
+        )
+        sent = json.loads(request.body or '{}')
+        self.assertEqual(
+            sent,
+            {
+                'installationId': '<INSTALLATION_ID>',
             },
         )
         self.assertEqual(response.to_dict(), data)
@@ -315,7 +355,9 @@ class VcsServiceTest(unittest.TestCase):
             "provider": "github",
             "organization": "appwrite",
             "providerInstallationId": "5322",
-            "organizationUrl": "https:\/\/github.com\/appwrite",
+            "organizationUrl": "https://github.com/appwrite",
+            "personal": True,
+            "reviewNewRepositories": True,
         }
         headers = {'Content-Type': 'application/json'}
         m.request(

@@ -11,7 +11,8 @@ organization = Organization(client)
 
 result: Project = organization.update_project_transfer_status(
     transfer_id = '<TRANSFER_ID>',
-    secret = '<SECRET>'
+    secret = '<SECRET>',
+    name = '<NAME>' # optional
 )
 
 print(result.model_dump())

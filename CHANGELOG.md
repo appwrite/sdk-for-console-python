@@ -1,5 +1,20 @@
 # Change Log
 
+## 0.22.0
+
+* Breaking: Removed `projects.update_status` and `projects.update_console_access`. Appwrite accepts them only from a browser running the Console, so they could never succeed from this SDK
+* Breaking: Removed the `pooler_cpu_request`, `pooler_cpu_limit`, `pooler_memory_request` and `pooler_memory_limit` parameters from `mysql.update_pooler` and `postgresql.update_pooler`
+* Added: `sandboxes` service to create and manage sandboxes, their files, processes, ports and executions
+* Added: `logs` service with `list` and `get`
+* Added: SSO: `teams` methods for SSO providers and domains, `account.list_sso_providers`, `create_sso_token` and `create_sso_session`, and `create_sso_addon` on `organizations` and `projects`
+* Added: `analytics` goals and annotations, and `goal_id` on `analytics.list_metrics`
+* Added: `project.update_o_auth2_*` for Atlassian, Bird, Clerk, Instagram, Line, Linear, Netlify, Patreon, Railway, Reddit, Roblox, Strava, Supabase, Vercel, VK and WorkOS
+* Added: Bird email and SMS providers in `messaging`, and `mutable_content` on `create_push` and `update_push`
+* Added: `functions.list_frameworks`, and `framework`, `provider_comments`, `provider_deployments` and `provider_statuses` on `functions.create` and `update`; the three `provider_*` parameters on `sites.create` and `update`
+* Added: `avatars.get_team_photo`, `update_team_photo` and `delete_team_photo`, and `user_id` on `update_photo` and `delete_photo`
+* Added: `password`, `attempts` and `attempts_interval` on `waf.create_challenge_rule` and `update_challenge_rule`
+* Added: `apps.get_usage`, `vcs.create_installation`, `shared` on `vcs.list_installations`, `projects.create_ldap_addon`, `organizations.update_review_credits`, `account.create_reward`, and `name` on `organization.update_project_transfer_status`
+
 ## 0.21.0
 
 * Breaking: Replaced `userId` with `tokenId` on `createSession` and `updateRecoveryOTP`. Token creation returned the existing account's ID, revealing whether an email or phone was registered; tokens are now redeemed by their own `$id`

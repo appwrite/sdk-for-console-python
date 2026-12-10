@@ -76,12 +76,16 @@ class FunctionsServiceTest(unittest.TestCase):
             "timeout": 300.0,
             "entrypoint": "index.js",
             "commands": "npm install",
+            "framework": "express",
             "version": "v2",
             "installationId": "6m40at4ejk5h2u9s1hboo",
             "providerRepositoryId": "appwrite",
             "providerBranch": "main",
-            "providerRootDirectory": "functions\/helloWorld",
+            "providerRootDirectory": "functions/helloWorld",
             "providerSilentMode": True,
+            "providerComments": True,
+            "providerDeployments": True,
+            "providerStatuses": True,
             "providerBranches": [],
             "providerPaths": [],
             "buildSpecification": "s-1vcpu-512mb",
@@ -120,6 +124,10 @@ class FunctionsServiceTest(unittest.TestCase):
             deployment_retention=1,
             interval=1,
             description='<DESCRIPTION>',
+            provider_comments=False,
+            provider_deployments=False,
+            provider_statuses=False,
+            framework='framework',
         )
         request = m.last_request
         url = urlsplit(request.url)
@@ -155,6 +163,42 @@ class FunctionsServiceTest(unittest.TestCase):
                 'deploymentRetention': 1,
                 'interval': 1,
                 'description': '<DESCRIPTION>',
+                'providerComments': False,
+                'providerDeployments': False,
+                'providerStatuses': False,
+                'framework': 'framework',
+            },
+        )
+        self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
+    def test_list_frameworks(self, m):
+        data = {
+            "total": 5.0,
+            "frameworks": [],
+        }
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'GET',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.functions.list_frameworks(
+            queries=[],
+            total=False,
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/functions/frameworks',
+        )
+        sent = parse_qs(url.query, keep_blank_values=True)
+        self.assertEqual(
+            sent,
+            {
+                'total': ['false'],
             },
         )
         self.assertEqual(response.to_dict(), data)
@@ -327,12 +371,16 @@ class FunctionsServiceTest(unittest.TestCase):
             "timeout": 300.0,
             "entrypoint": "index.js",
             "commands": "npm install",
+            "framework": "express",
             "version": "v2",
             "installationId": "6m40at4ejk5h2u9s1hboo",
             "providerRepositoryId": "appwrite",
             "providerBranch": "main",
-            "providerRootDirectory": "functions\/helloWorld",
+            "providerRootDirectory": "functions/helloWorld",
             "providerSilentMode": True,
+            "providerComments": True,
+            "providerDeployments": True,
+            "providerStatuses": True,
             "providerBranches": [],
             "providerPaths": [],
             "buildSpecification": "s-1vcpu-512mb",
@@ -385,12 +433,16 @@ class FunctionsServiceTest(unittest.TestCase):
             "timeout": 300.0,
             "entrypoint": "index.js",
             "commands": "npm install",
+            "framework": "express",
             "version": "v2",
             "installationId": "6m40at4ejk5h2u9s1hboo",
             "providerRepositoryId": "appwrite",
             "providerBranch": "main",
-            "providerRootDirectory": "functions\/helloWorld",
+            "providerRootDirectory": "functions/helloWorld",
             "providerSilentMode": True,
+            "providerComments": True,
+            "providerDeployments": True,
+            "providerStatuses": True,
             "providerBranches": [],
             "providerPaths": [],
             "buildSpecification": "s-1vcpu-512mb",
@@ -429,6 +481,10 @@ class FunctionsServiceTest(unittest.TestCase):
             deployment_retention=1,
             interval=1,
             description='<DESCRIPTION>',
+            provider_comments=False,
+            provider_deployments=False,
+            provider_statuses=False,
+            framework='framework',
             email_enabled=False,
         )
         request = m.last_request
@@ -464,6 +520,10 @@ class FunctionsServiceTest(unittest.TestCase):
                 'deploymentRetention': 1,
                 'interval': 1,
                 'description': '<DESCRIPTION>',
+                'providerComments': False,
+                'providerDeployments': False,
+                'providerStatuses': False,
+                'framework': 'framework',
                 'emailEnabled': False,
             },
         )
@@ -518,12 +578,16 @@ class FunctionsServiceTest(unittest.TestCase):
             "timeout": 300.0,
             "entrypoint": "index.js",
             "commands": "npm install",
+            "framework": "express",
             "version": "v2",
             "installationId": "6m40at4ejk5h2u9s1hboo",
             "providerRepositoryId": "appwrite",
             "providerBranch": "main",
-            "providerRootDirectory": "functions\/helloWorld",
+            "providerRootDirectory": "functions/helloWorld",
             "providerSilentMode": True,
+            "providerComments": True,
+            "providerDeployments": True,
+            "providerStatuses": True,
             "providerBranches": [],
             "providerPaths": [],
             "buildSpecification": "s-1vcpu-512mb",
@@ -613,14 +677,14 @@ class FunctionsServiceTest(unittest.TestCase):
             "buildDuration": 128.0,
             "providerRepositoryName": "database",
             "providerRepositoryOwner": "utopia",
-            "providerRepositoryUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function",
+            "providerRepositoryUrl": "https://github.com/vermakhushboo/g4-node-function",
             "providerCommitHash": "7c3f25d",
-            "providerCommitAuthorUrl": "https:\/\/github.com\/vermakhushboo",
+            "providerCommitAuthorUrl": "https://github.com/vermakhushboo",
             "providerCommitAuthor": "Khushboo Verma",
             "providerCommitMessage": "Update index.js",
-            "providerCommitUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function\/commit\/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
+            "providerCommitUrl": "https://github.com/vermakhushboo/g4-node-function/commit/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
             "providerBranch": "0.7.x",
-            "providerBranchUrl": "https:\/\/github.com\/vermakhushboo\/appwrite\/tree\/0.7.x",
+            "providerBranchUrl": "https://github.com/vermakhushboo/appwrite/tree/0.7.x",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -682,14 +746,14 @@ class FunctionsServiceTest(unittest.TestCase):
             "buildDuration": 128.0,
             "providerRepositoryName": "database",
             "providerRepositoryOwner": "utopia",
-            "providerRepositoryUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function",
+            "providerRepositoryUrl": "https://github.com/vermakhushboo/g4-node-function",
             "providerCommitHash": "7c3f25d",
-            "providerCommitAuthorUrl": "https:\/\/github.com\/vermakhushboo",
+            "providerCommitAuthorUrl": "https://github.com/vermakhushboo",
             "providerCommitAuthor": "Khushboo Verma",
             "providerCommitMessage": "Update index.js",
-            "providerCommitUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function\/commit\/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
+            "providerCommitUrl": "https://github.com/vermakhushboo/g4-node-function/commit/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
             "providerBranch": "0.7.x",
-            "providerBranchUrl": "https:\/\/github.com\/vermakhushboo\/appwrite\/tree\/0.7.x",
+            "providerBranchUrl": "https://github.com/vermakhushboo/appwrite/tree/0.7.x",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -741,14 +805,14 @@ class FunctionsServiceTest(unittest.TestCase):
             "buildDuration": 128.0,
             "providerRepositoryName": "database",
             "providerRepositoryOwner": "utopia",
-            "providerRepositoryUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function",
+            "providerRepositoryUrl": "https://github.com/vermakhushboo/g4-node-function",
             "providerCommitHash": "7c3f25d",
-            "providerCommitAuthorUrl": "https:\/\/github.com\/vermakhushboo",
+            "providerCommitAuthorUrl": "https://github.com/vermakhushboo",
             "providerCommitAuthor": "Khushboo Verma",
             "providerCommitMessage": "Update index.js",
-            "providerCommitUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function\/commit\/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
+            "providerCommitUrl": "https://github.com/vermakhushboo/g4-node-function/commit/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
             "providerBranch": "0.7.x",
-            "providerBranchUrl": "https:\/\/github.com\/vermakhushboo\/appwrite\/tree\/0.7.x",
+            "providerBranchUrl": "https://github.com/vermakhushboo/appwrite/tree/0.7.x",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -808,14 +872,14 @@ class FunctionsServiceTest(unittest.TestCase):
             "buildDuration": 128.0,
             "providerRepositoryName": "database",
             "providerRepositoryOwner": "utopia",
-            "providerRepositoryUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function",
+            "providerRepositoryUrl": "https://github.com/vermakhushboo/g4-node-function",
             "providerCommitHash": "7c3f25d",
-            "providerCommitAuthorUrl": "https:\/\/github.com\/vermakhushboo",
+            "providerCommitAuthorUrl": "https://github.com/vermakhushboo",
             "providerCommitAuthor": "Khushboo Verma",
             "providerCommitMessage": "Update index.js",
-            "providerCommitUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function\/commit\/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
+            "providerCommitUrl": "https://github.com/vermakhushboo/g4-node-function/commit/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
             "providerBranch": "0.7.x",
-            "providerBranchUrl": "https:\/\/github.com\/vermakhushboo\/appwrite\/tree\/0.7.x",
+            "providerBranchUrl": "https://github.com/vermakhushboo/appwrite/tree/0.7.x",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -869,14 +933,14 @@ class FunctionsServiceTest(unittest.TestCase):
             "buildDuration": 128.0,
             "providerRepositoryName": "database",
             "providerRepositoryOwner": "utopia",
-            "providerRepositoryUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function",
+            "providerRepositoryUrl": "https://github.com/vermakhushboo/g4-node-function",
             "providerCommitHash": "7c3f25d",
-            "providerCommitAuthorUrl": "https:\/\/github.com\/vermakhushboo",
+            "providerCommitAuthorUrl": "https://github.com/vermakhushboo",
             "providerCommitAuthor": "Khushboo Verma",
             "providerCommitMessage": "Update index.js",
-            "providerCommitUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function\/commit\/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
+            "providerCommitUrl": "https://github.com/vermakhushboo/g4-node-function/commit/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
             "providerBranch": "0.7.x",
-            "providerBranchUrl": "https:\/\/github.com\/vermakhushboo\/appwrite\/tree\/0.7.x",
+            "providerBranchUrl": "https://github.com/vermakhushboo/appwrite/tree/0.7.x",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -977,14 +1041,14 @@ class FunctionsServiceTest(unittest.TestCase):
             "buildDuration": 128.0,
             "providerRepositoryName": "database",
             "providerRepositoryOwner": "utopia",
-            "providerRepositoryUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function",
+            "providerRepositoryUrl": "https://github.com/vermakhushboo/g4-node-function",
             "providerCommitHash": "7c3f25d",
-            "providerCommitAuthorUrl": "https:\/\/github.com\/vermakhushboo",
+            "providerCommitAuthorUrl": "https://github.com/vermakhushboo",
             "providerCommitAuthor": "Khushboo Verma",
             "providerCommitMessage": "Update index.js",
-            "providerCommitUrl": "https:\/\/github.com\/vermakhushboo\/g4-node-function\/commit\/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
+            "providerCommitUrl": "https://github.com/vermakhushboo/g4-node-function/commit/60c0416257a9cbcdd96b2d370c38d8f8d150ccfb",
             "providerBranch": "0.7.x",
-            "providerBranchUrl": "https:\/\/github.com\/vermakhushboo\/appwrite\/tree\/0.7.x",
+            "providerBranchUrl": "https://github.com/vermakhushboo/appwrite/tree/0.7.x",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -1053,7 +1117,7 @@ class FunctionsServiceTest(unittest.TestCase):
             "trigger": "http",
             "status": "processing",
             "requestMethod": "GET",
-            "requestPath": "\/articles?id=5",
+            "requestPath": "/articles?id=5",
             "requestHeaders": [],
             "responseStatusCode": 200.0,
             "responseBody": "",
@@ -1111,7 +1175,7 @@ class FunctionsServiceTest(unittest.TestCase):
             "trigger": "http",
             "status": "processing",
             "requestMethod": "GET",
-            "requestPath": "\/articles?id=5",
+            "requestPath": "/articles?id=5",
             "requestHeaders": [],
             "responseStatusCode": 200.0,
             "responseBody": "",
