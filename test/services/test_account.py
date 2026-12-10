@@ -339,7 +339,7 @@ class AccountServiceTest(unittest.TestCase):
             "$updatedAt": "2020-10-15T06:38:00.000+00:00",
             "userId": "5e5ea5c16897e",
             "appId": "5e5ea5c16897e",
-            "cimdUrl": "https:\/\/example.com\/.well-known\/client-metadata.json",
+            "cimdUrl": "https://example.com/.well-known/client-metadata.json",
             "scopes": [],
             "resources": [],
             "authorizationDetails": "[{\"type\":\"calendar\",\"identifier\":\"primary\",\"actions\":[\"read_events\",\"create_event\"]}]",
@@ -430,7 +430,7 @@ class AccountServiceTest(unittest.TestCase):
             "consentId": "5e5ea5c16897e",
             "userId": "5e5ea5c16897e",
             "appId": "5e5ea5c16897e",
-            "cimdUrl": "https:\/\/example.com\/.well-known\/client-metadata.json",
+            "cimdUrl": "https://example.com/.well-known/client-metadata.json",
             "scopes": [],
             "resources": [],
             "authorizationDetails": "[{\"type\":\"calendar\",\"identifier\":\"primary\",\"actions\":[\"read_events\",\"create_event\"]}]",
@@ -1044,7 +1044,7 @@ class AccountServiceTest(unittest.TestCase):
     def test_create_mfa_authenticator(self, m):
         data = {
             "secret": "[SHARED_SECRET]",
-            "uri": "otpauth:\/\/totp\/appwrite:user@example.com?secret=[SHARED_SECRET]&issuer=appwrite",
+            "uri": "otpauth://totp/appwrite:user@example.com?secret=[SHARED_SECRET]&issuer=appwrite",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -1070,7 +1070,7 @@ class AccountServiceTest(unittest.TestCase):
     def test_create_mfa_authenticator(self, m):
         data = {
             "secret": "[SHARED_SECRET]",
-            "uri": "otpauth:\/\/totp\/appwrite:user@example.com?secret=[SHARED_SECRET]&issuer=appwrite",
+            "uri": "otpauth://totp/appwrite:user@example.com?secret=[SHARED_SECRET]&issuer=appwrite",
         }
         headers = {'Content-Type': 'application/json'}
         m.request(
@@ -2406,6 +2406,48 @@ class AccountServiceTest(unittest.TestCase):
         self.assertEqual(response.to_dict(), data)
 
     @requests_mock.Mocker()
+    def test_create_reward(self, m):
+        data = {
+            "$id": "5e5ea5c16897e",
+            "$createdAt": "2020-10-15T06:38:00.000+00:00",
+            "$updatedAt": "2020-10-15T06:38:00.000+00:00",
+            "$permissions": [],
+            "couponId": "NEWBONUS",
+            "userId": "5e5ea5c16897e",
+            "teamId": "5e5ea5c16897e",
+            "credits": 50,
+            "total": 50,
+            "expiration": "2020-10-15T06:38:00.000+00:00",
+            "status": "disabled",
+        }
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'POST',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.account.create_reward(
+            'github',
+            '<ORGANIZATION_ID>',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/account/rewards',
+        )
+        sent = json.loads(request.body or '{}')
+        self.assertEqual(
+            sent,
+            {
+                'rewardId': 'github',
+                'organizationId': '<ORGANIZATION_ID>',
+            },
+        )
+        self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
     def test_list_sessions(self, m):
         data = {
             "total": 5.0,
@@ -2863,6 +2905,71 @@ class AccountServiceTest(unittest.TestCase):
             {
                 'userId': '<USER_ID>',
                 'secret': '<SECRET>',
+            },
+        )
+        self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
+    def test_create_sso_session(self, m):
+        data = None
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'GET',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.account.create_sso_session(
+            '<PROVIDER_ID>',
+            success='https://example.com',
+            failure='https://example.com',
+            state='<STATE>',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/account/sessions/sso',
+        )
+        sent = parse_qs(url.query, keep_blank_values=True)
+        self.assertEqual(
+            sent,
+            {
+                'providerId': ['<PROVIDER_ID>'],
+                'success': ['https://example.com'],
+                'failure': ['https://example.com'],
+                'state': ['<STATE>'],
+            },
+        )
+        self.assertEqual(response, data)
+
+    @requests_mock.Mocker()
+    def test_list_sso_providers(self, m):
+        data = {
+            "total": 5.0,
+            "providers": [],
+        }
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'GET',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.account.list_sso_providers(
+            'email@example.com',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/account/sessions/sso/providers',
+        )
+        sent = parse_qs(url.query, keep_blank_values=True)
+        self.assertEqual(
+            sent,
+            {
+                'email': ['email@example.com'],
             },
         )
         self.assertEqual(response.to_dict(), data)
@@ -3421,6 +3528,40 @@ class AccountServiceTest(unittest.TestCase):
             },
         )
         self.assertEqual(response.to_dict(), data)
+
+    @requests_mock.Mocker()
+    def test_create_sso_token(self, m):
+        data = None
+        headers = {'Content-Type': 'application/json'}
+        m.request(
+            'GET',
+            requests_mock.ANY,
+            text=json.dumps(data),
+            headers=headers,
+        )
+        response = self.account.create_sso_token(
+            '<PROVIDER_ID>',
+            success='https://example.com',
+            failure='https://example.com',
+            state='<STATE>',
+        )
+        request = m.last_request
+        url = urlsplit(request.url)
+        self.assertEqual(
+            unquote(url.path),
+            '/v1/account/tokens/sso',
+        )
+        sent = parse_qs(url.query, keep_blank_values=True)
+        self.assertEqual(
+            sent,
+            {
+                'providerId': ['<PROVIDER_ID>'],
+                'success': ['https://example.com'],
+                'failure': ['https://example.com'],
+                'state': ['<STATE>'],
+            },
+        )
+        self.assertEqual(response, data)
 
     @requests_mock.Mocker()
     def test_create_email_verification(self, m):

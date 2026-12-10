@@ -12,7 +12,8 @@ vcs = Vcs(client)
 result: InstallationList = vcs.list_installations(
     queries = [], # optional
     search = '<SEARCH>', # optional
-    total = False # optional
+    total = False, # optional
+    shared = False # optional
 )
 
 print(result.model_dump())

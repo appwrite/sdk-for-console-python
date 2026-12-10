@@ -8,5 +8,7 @@ client.set_project('<YOUR_PROJECT_ID>') # Your project ID
 
 avatars = Avatars(client)
 
-result = avatars.delete_photo()
+result = avatars.delete_photo(
+    user_id = '<USER_ID>' # optional
+)
 ```

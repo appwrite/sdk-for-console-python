@@ -60,6 +60,10 @@ class NotificationsServiceTest(unittest.TestCase):
             "resourceId": "5e5bb8c16897e",
             "parentResourceType": "projects",
             "parentResourceId": "5e5bb8c16897e",
+            "teamId": "5e5bb8c16897e",
+            "subjectType": "alerts",
+            "subjectId": "5e5bb8c16897e",
+            "status": "firing",
             "title": "New sign-in detected",
             "body": "A new device signed in to your account.",
         }
